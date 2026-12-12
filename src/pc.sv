@@ -1,14 +1,13 @@
 module pc #(
-    parameter int WIDTH = 8
 ) (
     input logic rst_n,
     input logic clk,
     input logic branch,
-    input logic [WIDTH-1:0] target,
-    output logic [WIDTH-1:0] pc_val
+    input logic [7:0] target,
+    output logic [7:0] pc_val
 );
 
-logic [WIDTH-1:0] pc_reg;
+logic [7:0] pc_reg;
 assign pc_val = pc_reg;
 
 always_ff @(posedge clk or negedge rst_n) begin
