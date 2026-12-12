@@ -4,6 +4,7 @@ module pc #(
     input logic clk,
     input logic branch,
     input logic [7:0] target,
+    input logic halt,
     output logic [7:0] pc_val
 );
 
@@ -14,7 +15,9 @@ always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
         pc_reg <= '0;
     end else begin
-        if (branch) begin
+        if (halt) begin 
+            // do nothing
+        end if (branch) begin
             pc_reg <= target;
         end else begin
             pc_reg <= pc_reg + 1;

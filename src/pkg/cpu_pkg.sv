@@ -16,4 +16,22 @@ package cpu_pkg;
         SR = 3'b110,
         CMP = 3'b111
      } alu_op_t;
+
+     typedef enum logic [1:0] {
+        A = 2'b00,
+        B = 2'b01,
+        C = 2'b10,
+        D = 2'b11
+     } reg_t;
+
+     typedef enum logic [2:0] {
+        BEQ = 3'b000,
+        BNE = 3'b001,
+        BGE = 3'b010,
+        BLT = 3'b011,
+        BGT = 3'b100,
+        BLE = 3'b101,
+        ALWAYS = 3'b110,
+        HALT = 3'b111
+     } branch_t;
 endpackage
