@@ -19,7 +19,7 @@ always_ff @(posedge clk or negedge rst_n) begin
         
     end else begin
         if (dmem_write) begin
-            memory[addr[SIZE_BITS-1:0]] = dmem_input;
+            memory[addr[SIZE_BITS-1:0]] <= dmem_input;
         end
     end
 end

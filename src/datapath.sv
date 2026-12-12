@@ -32,6 +32,8 @@ logic halt;
 
 logic c_flop;
 logic z_flop;
+logic c_en;
+logic z_en;
 
 pc pc_unit(
     .rst_n(rst_n),
@@ -67,7 +69,9 @@ control control_unit(
     .reg_write(reg_write),
     .reg_write_src(reg_write_src),
     .branch(branch),
-    .halt(halt)
+    .halt(halt),
+    .z_en(z_en),
+    .c_en(c_en)
 );
 
 alu alu_unit(
@@ -114,11 +118,11 @@ assign reg_write_data = reg_write_src ? dmem_out : alu_result;
 
 always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
-        c_flop = '0;
-        z_flop = '0;
+        c_flop <= '0;
+        z_flop <= '0;
     end else begin
-        c_flop = c;
-        z_flop = z;
+        if (c_en) c_flop <= c;
+        if (z_en) z_flop <= z;
     end
 end
 

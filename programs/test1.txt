@@ -1,2 +1,16 @@
-01100111
-01100111
+// credit to claude for translating program into binary
+
+011_1_0011    // 0  0x73  set B lower = 3
+100_01_10_0   // 1  0x8C  copy B -> C            (C = 3)
+011_1_0100    // 2  0x74  set B lower = 4
+100_01_11_0   // 3  0x8E  copy B -> D            (D = 4, counter)
+011_1_0001    // 4  0x71  set B lower = 1        <- loop top
+001_10_001    // 5  0x31  ADD C                  (A = A + C)
+100_00_11_1   // 6  0x87  swap A, D
+001_01_010    // 7  0x2A  SUB B                  (counter - 1, sets Z)
+100_00_11_1   // 8  0x87  swap A, D
+011_1_0100    // 9  0x74  set B lower = 4        (loop-top address)
+101_01_001    // 10 0xA9  BNE B
+011_1_0010    // 11 0x72  set B lower = 2
+010_01_00_1   // 12 0x49  store mem[B] <- A
+101_00_111    // 13 0xA7  HALT

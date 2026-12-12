@@ -21,7 +21,9 @@ module control
     output logic set,
     output logic reg_write_src,
     output logic branch,
-    output logic halt
+    output logic halt,
+    output logic c_en,
+    output logic z_en
 );
 
 logic [2:0] opcode;
@@ -45,11 +47,15 @@ always_comb begin
     move = '0;
     branch = '0;
     halt = '0;
+    z_en = '0;
+    c_en = '0;
     case (opcode)
         ALU_OP: begin
             alu_op = subop;
             reg_write_src = 0;
             reg_write = (subop == CMP) ? 1'b0 : 1'b1;
+            z_en = 1;
+            c_en = (subop == CMP || subop == ADD || subop == SUB);
         end
         DMEM_OP: begin
             ls_select = insn[0];

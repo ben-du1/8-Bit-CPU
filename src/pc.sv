@@ -17,7 +17,7 @@ always_ff @(posedge clk or negedge rst_n) begin
     end else begin
         if (halt) begin 
             // do nothing
-        end if (branch) begin
+        end else if (branch) begin
             pc_reg <= target;
         end else begin
             pc_reg <= pc_reg + 1;
