@@ -7,7 +7,7 @@ module imem #(
 );
 
 logic [7:0] memory [0:SIZE-1];
-initial $readmemb("programs/test1.txt",memory);
+initial $readmemb("programs/test2.txt",memory);
 
 always_comb begin
     insn = memory[addr[SIZE_BITS-1:0]];

@@ -34,4 +34,15 @@ package cpu_pkg;
         ALWAYS = 3'b110,
         HALT = 3'b111
      } branch_t;
+
+     typedef enum logic [2:0] {
+         IDLE = 3'b000,
+         LOAD = 3'b001,
+         RUN = 3'b010,
+         DONE = 3'b011
+     } cpu_state_t;
+
+     typedef enum logic [7:0] {
+         START_LOAD = 8'hAA
+     } spi_code_t;
 endpackage

@@ -1,6 +1,6 @@
-module registers 
-    import cpu_pkg::*;
-#(
+import cpu_pkg::*;
+
+module registers #(
     parameter int N_REGS = 4,
     localparam int REG_BITS = $clog2(N_REGS)
 )(
@@ -18,10 +18,22 @@ module registers
     input logic set,
     output logic [7:0] r1_val,
     output logic [7:0] r2_val,
-    output logic [7:0] acc
+    output logic [7:0] acc,
+
+    // test
+    output logic [7:0] dbg_a,
+    output logic [7:0] dbg_b,
+    output logic [7:0] dbg_c,
+    output logic [7:0] dbg_d
 );
 
 logic [7:0] rf [0:N_REGS-1];
+
+// test
+assign dbg_a = rf[0];
+assign dbg_b = rf[1];
+assign dbg_c = rf[2];
+assign dbg_d = rf[3];
 
 assign r1_val = rf[r1];
 assign r2_val = rf[r2];

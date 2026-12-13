@@ -8,8 +8,20 @@ module dmem #(
     input logic [7:0] addr,
     input logic dmem_write,
     input logic [7:0] dmem_input,
-    output logic [7:0] dmem_out
+    output logic [7:0] dmem_out,
+
+    //test
+    output logic [7:0] dbg_m0,
+    output logic [7:0] dbg_m1,
+    output logic [7:0] dbg_m2,
+    output logic [7:0] dbg_m3
 );
+
+//test
+assign dbg_m0 = memory[0];
+assign dbg_m1 = memory[1];
+assign dbg_m2 = memory[2];
+assign dbg_m3 = memory[3];
 
 logic [7:0] memory [0:SIZE-1];
 assign dmem_out = memory[addr[SIZE_BITS-1:0]];

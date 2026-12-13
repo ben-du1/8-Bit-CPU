@@ -1,6 +1,6 @@
-module control 
-    import cpu_pkg::*;
-(
+import cpu_pkg::*;
+
+module control (
     input logic [7:0] insn,
     input logic c,
     input logic z,
@@ -90,4 +90,4 @@ always_comb begin
     endcase
 end
 
-endmodule;
+endmodule

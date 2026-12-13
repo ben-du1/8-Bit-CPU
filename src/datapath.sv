@@ -1,8 +1,22 @@
-module datapath 
-    import cpu_pkg::*;
-#() (
+import cpu_pkg::*;
+
+module datapath (
     input logic rst_n,
-    input logic clk
+    input logic clk,
+
+    //test
+    output logic [7:0] dbg_a,
+    output logic [7:0] dbg_b,
+    output logic [7:0] dbg_c,
+    output logic [7:0] dbg_d,
+    output logic [7:0] dbg_m0,
+    output logic [7:0] dbg_m1,
+    output logic [7:0] dbg_m2,
+    output logic [7:0] dbg_m3,
+    output logic [7:0] dbg_pc,
+    output logic       dbg_z,
+    output logic       dbg_c_flag,
+    output logic       dbg_done
 );
 
 logic [7:0] pc_val;
@@ -100,7 +114,13 @@ registers registers_unit(
     
     .r1_val(r1_val),
     .r2_val(r2_val),
-    .acc(acc)
+    .acc(acc),
+
+    //test
+    .dbg_a(dbg_a),
+    .dbg_b(dbg_b),
+    .dbg_c(dbg_c),
+    .dbg_d(dbg_d)
 );
 
 dmem dmem_unit(
@@ -111,8 +131,20 @@ dmem dmem_unit(
     .dmem_write(dmem_write),
     .dmem_input(r2_val),
 
-    .dmem_out(dmem_out)
+    .dmem_out(dmem_out),
+
+    //test
+    .dbg_m0(dbg_m0),
+    .dbg_m1(dbg_m1),
+    .dbg_m2(dbg_m2),
+    .dbg_m3(dbg_m3)
 );
+
+//test
+assign dbg_pc     = pc_val;
+assign dbg_z      = z_flop;
+assign dbg_c_flag = c_flop;
+assign dbg_done   = halt;
 
 assign reg_write_data = reg_write_src ? dmem_out : alu_result;
 
