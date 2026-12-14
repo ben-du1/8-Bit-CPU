@@ -3,20 +3,22 @@ import cpu_pkg::*;
 module datapath (
     input logic rst_n,
     input logic clk,
+    input logic cpu_clear,
+    input logic exec_en,
+    input logic [7:0] imem_write_addr,
+    input logic [7:0] imem_write_data,
+    input logic imem_write_en,
 
-    //test
-    output logic [7:0] dbg_a,
-    output logic [7:0] dbg_b,
-    output logic [7:0] dbg_c,
-    output logic [7:0] dbg_d,
-    output logic [7:0] dbg_m0,
-    output logic [7:0] dbg_m1,
-    output logic [7:0] dbg_m2,
-    output logic [7:0] dbg_m3,
-    output logic [7:0] dbg_pc,
-    output logic       dbg_z,
-    output logic       dbg_c_flag,
-    output logic       dbg_done
+    output logic halt,
+
+    output logic [7:0] a_reg,
+    output logic [7:0] b_reg,
+    output logic [7:0] c_reg,
+    output logic [7:0] d_reg,
+    output logic [7:0] m0,
+    output logic [7:0] m1,
+    output logic [7:0] m2,
+    output logic [7:0] m3
 );
 
 logic [7:0] pc_val;
@@ -42,7 +44,6 @@ logic [7:0] dmem_out;
 logic reg_write_src;
 logic [7:0] reg_write_data;
 logic branch;
-logic halt;
 
 logic c_flop;
 logic z_flop;
@@ -54,12 +55,18 @@ pc pc_unit(
     .clk(clk),
     .branch(branch),
     .target(r1_val),
-    .halt(halt),
+    .halt(halt || !exec_en),
+    .cpu_clear(cpu_clear),
 
     .pc_val(pc_val)
 );
 
 imem imem_unit(
+    .rst_n(rst_n),
+    .clk(clk),
+    .write_addr(imem_write_addr),
+    .write_en(imem_write_en),
+    .write_data(imem_write_data),
     .addr(pc_val),
 
     .insn(insn)
@@ -105,22 +112,22 @@ registers registers_unit(
     .r2(r2),
     .write_data(reg_write_data),
     .write_src(reg_write_src),
-    .reg_write(reg_write),
+    .reg_write(reg_write && exec_en),
     .ul_select(ul_select),
     .cs_select(cs_select),
     .move(move),
     .imm(imm),
     .set(set),
+    .cpu_clear(cpu_clear),
     
     .r1_val(r1_val),
     .r2_val(r2_val),
     .acc(acc),
 
-    //test
-    .dbg_a(dbg_a),
-    .dbg_b(dbg_b),
-    .dbg_c(dbg_c),
-    .dbg_d(dbg_d)
+    .a(a_reg),
+    .b(b_reg),
+    .c(c_reg),
+    .d(d_reg)
 );
 
 dmem dmem_unit(
@@ -128,23 +135,15 @@ dmem dmem_unit(
     .clk(clk),
     .ls_select(ls_select),
     .addr(r1_val),
-    .dmem_write(dmem_write),
+    .dmem_write(dmem_write && exec_en),
     .dmem_input(r2_val),
 
     .dmem_out(dmem_out),
-
-    //test
-    .dbg_m0(dbg_m0),
-    .dbg_m1(dbg_m1),
-    .dbg_m2(dbg_m2),
-    .dbg_m3(dbg_m3)
+    .m0(m0),
+    .m1(m1),
+    .m2(m2),
+    .m3(m3)
 );
-
-//test
-assign dbg_pc     = pc_val;
-assign dbg_z      = z_flop;
-assign dbg_c_flag = c_flop;
-assign dbg_done   = halt;
 
 assign reg_write_data = reg_write_src ? dmem_out : alu_result;
 
@@ -152,9 +151,12 @@ always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
         c_flop <= '0;
         z_flop <= '0;
+    end else if (cpu_clear) begin
+        c_flop <= '0;
+        z_flop <= '0;
     end else begin
-        if (c_en) c_flop <= c;
-        if (z_en) z_flop <= z;
+        if (c_en && exec_en) c_flop <= c;
+        if (z_en && exec_en) z_flop <= z;
     end
 end
 

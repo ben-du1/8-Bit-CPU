@@ -5,6 +5,7 @@ module pc #(
     input logic branch,
     input logic [7:0] target,
     input logic halt,
+    input logic cpu_clear,
     output logic [7:0] pc_val
 );
 
@@ -13,6 +14,8 @@ assign pc_val = pc_reg;
 
 always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
+        pc_reg <= '0;
+    end else if (cpu_clear) begin
         pc_reg <= '0;
     end else begin
         if (halt) begin 

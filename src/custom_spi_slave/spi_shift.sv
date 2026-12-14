@@ -11,7 +11,7 @@ module spi_shift(
     input logic [7:0] tx_byte,
 
     output logic rx_valid,
-    output logic [7:0] rx_byte
+    output logic [7:0] rx_byte,
     output logic miso
 );
 
@@ -23,7 +23,6 @@ assign miso = tx_reg[7];
 always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
         rx_valid <= 0;
-        tx_byte <= '0;
         counter <= '0;
         rx_byte <= '0;
         tx_reg <= '0;

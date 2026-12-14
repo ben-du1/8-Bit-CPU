@@ -39,7 +39,7 @@ always_ff @(posedge clk or negedge rst_n) begin
     end else begin
         cs_ff <= {cs_ff[0],cs_n};
         mosi_ff <= {mosi_ff[0],mosi};
-        sclk_sync <= {sclk_ff[0],sclk};
+        sclk_ff <= {sclk_ff[0],sclk};
         cs_last <= cs_ff[1];
         sclk_last <= sclk_ff[1];
     end

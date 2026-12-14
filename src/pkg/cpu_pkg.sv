@@ -43,6 +43,8 @@ package cpu_pkg;
      } cpu_state_t;
 
      typedef enum logic [7:0] {
-         START_LOAD = 8'hAA
+         START_LOAD = 8'hAA,
+         START_RUN = 8'hBB,
+         GET_DATA = 8'hCC
      } spi_code_t;
 endpackage

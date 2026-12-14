@@ -16,24 +16,23 @@ module registers #(
     input logic move,
     input logic [3:0] imm,
     input logic set,
+    input logic cpu_clear,
     output logic [7:0] r1_val,
     output logic [7:0] r2_val,
     output logic [7:0] acc,
 
-    // test
-    output logic [7:0] dbg_a,
-    output logic [7:0] dbg_b,
-    output logic [7:0] dbg_c,
-    output logic [7:0] dbg_d
+    output logic [7:0] a,
+    output logic [7:0] b,
+    output logic [7:0] c,
+    output logic [7:0] d
 );
 
 logic [7:0] rf [0:N_REGS-1];
 
-// test
-assign dbg_a = rf[0];
-assign dbg_b = rf[1];
-assign dbg_c = rf[2];
-assign dbg_d = rf[3];
+assign a = rf[0];
+assign b = rf[1];
+assign c = rf[2];
+assign d = rf[3];
 
 assign r1_val = rf[r1];
 assign r2_val = rf[r2];
@@ -41,6 +40,9 @@ assign acc = rf[A];
 
 always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
+        for (int i = 0; i < N_REGS; i++)
+            rf[i] <= '0;
+    end else if (cpu_clear) begin 
         for (int i = 0; i < N_REGS; i++)
             rf[i] <= '0;
     end else begin
