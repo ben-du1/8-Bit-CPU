@@ -28,6 +28,9 @@ module registers #(
 );
 
 logic [7:0] rf [0:N_REGS-1];
+logic [1:0] wa;
+logic [7:0] wd;
+logic [3:0] en1, en2;
 
 assign a = rf[0];
 assign b = rf[1];
@@ -38,6 +41,26 @@ assign r1_val = rf[r1];
 assign r2_val = rf[r2];
 assign acc = rf[A];
 
+always_comb begin
+    wd = '0;
+    wa = '0;
+    if (set) begin
+        wa = B;
+        wd = ul_select ? {rf[B][7:4],imm} : {imm,rf[B][3:0]};
+    end else if (move) begin
+        wa = r2;
+        wd = r1_val;
+    end else begin
+        wa = write_src ? r2 : A;
+        wd = write_data;
+    end
+
+    for (int i = 0; i<4; i++) begin
+        en1[i] = reg_write && (i == wa);
+        en2[i] = reg_write && cs_select && move && (i==r1);
+    end
+end
+
 always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
         for (int i = 0; i < N_REGS; i++)
@@ -46,21 +69,9 @@ always_ff @(posedge clk or negedge rst_n) begin
         for (int i = 0; i < N_REGS; i++)
             rf[i] <= '0;
     end else begin
-        if (reg_write) begin
-            if (set) begin
-                if (ul_select == 1'b0) rf[B][7:4] <= imm;
-                else if (ul_select == 1'b1) rf[B][3:0] <= imm;
-            end
-            else if (move) begin
-                if (cs_select == 1'b0) rf[r2] <= rf[r1]; 
-                else if (cs_select == 1'b1) begin 
-                    rf[r2] <= rf[r1];
-                    rf[r1] <= rf[r2];
-                end
-            end else begin
-                if (write_src) rf[r2] <= write_data;
-                else rf[A] <= write_data;
-            end
+        for (int i = 0; i<4; i++) begin
+            if (en1[i]) rf[i] <= wd;
+            else if (en2[i]) rf[i] <= r2_val;
         end
     end
 end

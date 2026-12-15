@@ -5,7 +5,7 @@ module datapath (
     input logic clk,
     input logic cpu_clear,
     input logic exec_en,
-    input logic [7:0] imem_write_addr,
+    input logic [2:0] imem_write_addr,
     input logic [7:0] imem_write_data,
     input logic imem_write_en,
 
@@ -21,7 +21,7 @@ module datapath (
     output logic [7:0] m3
 );
 
-logic [7:0] pc_val;
+logic [2:0] pc_val;
 logic [7:0] insn;
 logic [1:0] r1;
 logic [1:0] r2;
@@ -54,7 +54,7 @@ pc pc_unit(
     .rst_n(rst_n),
     .clk(clk),
     .branch(branch),
-    .target(r1_val),
+    .target(r1_val[2:0]),
     .halt(halt || !exec_en),
     .cpu_clear(cpu_clear),
 
@@ -134,7 +134,7 @@ dmem dmem_unit(
     .rst_n(rst_n),
     .clk(clk),
     .ls_select(ls_select),
-    .addr(r1_val),
+    .addr(r1_val[1:0]),
     .dmem_write(dmem_write && exec_en),
     .dmem_input(r2_val),
 

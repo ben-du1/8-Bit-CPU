@@ -1,5 +1,5 @@
 `timescale 1ns/1ns
-
+import cpu_pkg::*;
 module cpu_tb;
 
 logic clk;
@@ -9,6 +9,9 @@ logic mosi;
 logic cs_n;
 logic miso;
 logic [7:0] rx_byte;
+logic [7:0] a,b,c,d,m0,m1,m2,m3;
+logic [7:0] prog [0:15];
+logic [2:0] status;
 
 
 cpu dut (
@@ -31,6 +34,8 @@ task automatic send_byte(input logic [7:0] tx, output logic [7:0] rx);
     end
 endtask
 
+initial $readmemb("programs/test3.txt",prog);
+
 initial begin
     $dumpfile("vcd/cpu_tb.vcd");
     $dumpvars(0,cpu_tb);
@@ -44,21 +49,37 @@ initial begin
     rst_n = 1;
     #10;
     @(negedge sclk) cs_n = 0;
-    send_byte(8'hAA, rx_byte);
-    send_byte(8'h64, rx_byte);
-    send_byte(8'h75, rx_byte);
-    send_byte(8'hA7, rx_byte);
+    send_byte(START_LOAD, rx_byte);
+    for (int i = 0; i < 16; i++) begin
+        if ($isunknown(prog[i])) break;
+        send_byte(prog[i], rx_byte);
+    end
     @(negedge sclk) cs_n = 1;
 
     @(negedge sclk) cs_n = 0;
-    send_byte(8'hBB,rx_byte);
+    send_byte(START_RUN,rx_byte);
     @(negedge sclk) cs_n = 1;
 
-    #1000;
+    do begin
+        @(negedge sclk) cs_n = 0;
+        send_byte(8'h00,status);
+        @(negedge sclk) cs_n = 1;
+    end while (status[2:0] != DONE);
 
     @(negedge sclk) cs_n = 0;
-    send_byte(8'hCC,rx_byte);
+    send_byte(GET_DATA,rx_byte);
+    send_byte(8'h00,a);
+    send_byte(8'h00,b);
+    send_byte(8'h00,c);
+    send_byte(8'h00,d);
+    send_byte(8'h00,m0);
+    send_byte(8'h00,m1);
+    send_byte(8'h00,m2);
+    send_byte(8'h00,m3);
     @(negedge sclk) cs_n = 1;
+
+    $display("A=%0d B=%0d C=%0d D=%0d", a, b, c, d);
+    $display("M0=%0d M1=%0d M2=%0d M3=%0d", m0, m1, m2, m3);
     $finish;
 end
 

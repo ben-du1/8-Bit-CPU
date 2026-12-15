@@ -5,7 +5,7 @@ module dmem #(
     input logic rst_n,
     input logic clk,
     input logic ls_select,
-    input logic [7:0] addr,
+    input logic [1:0] addr,
     input logic dmem_write,
     input logic [7:0] dmem_input,
 
@@ -19,7 +19,7 @@ module dmem #(
 
 
 logic [7:0] memory [0:SIZE-1];
-assign dmem_out = memory[addr[SIZE_BITS-1:0]];
+assign dmem_out = memory[addr];
 assign m0 = memory[0];
 assign m1 = memory[1];
 assign m2 = memory[2];
@@ -30,7 +30,7 @@ always_ff @(posedge clk or negedge rst_n) begin
         
     end else begin
         if (dmem_write) begin
-            memory[addr[SIZE_BITS-1:0]] <= dmem_input;
+            memory[addr] <= dmem_input;
         end
     end
 end

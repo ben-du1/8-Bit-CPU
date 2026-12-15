@@ -16,7 +16,7 @@ logic [7:0] rx_byte;
 logic rx_valid;
 logic cpu_clear;
 logic exec_en;
-logic [7:0] imem_write_addr;
+logic [2:0] imem_write_addr;
 logic [7:0] imem_write_data;
 logic imem_write_en;
 logic halt;
