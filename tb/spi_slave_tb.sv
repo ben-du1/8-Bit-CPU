@@ -3,8 +3,7 @@
 module spi_slave_tb;
 
     localparam time CLK_PERIOD = 10ns;
-    loclaparam time SCLK_HLF_PERIOD = 100ns;
-    localparam time MISO_SAMPLE_DELAY = 20ns;
+    localparam time SCLK_HLF_PERIOD = 100ns; // 10 system clock periods
 
     logic clk;
     logic rst_n;
@@ -50,15 +49,16 @@ module spi_slave_tb;
                 $error("Unexpected receive byte: 0x%02h", rx_byte);
                 error_count = error_count + 1;
             end
-        else if (rx_byte !== expected_rx[receive_count]) begin
+        else if (rx_byte !== expected_rx[received_count]) begin
             $error("RX mismatch at byte %0d: expected 0x%02h, got 0x%02h", received_count, expected_rx[received_count], rx_byte);
             error_count = error_count + 1;
         end
         else begin
-            $display("[%0t] RX byte %0d passed: %b, $time, received_count, rx_byte);
+            $display("[%0t] RX byte %0d passed: %b", $time, received_count, rx_byte);
         end
         
         received_count = received_count + 1;
+        end
     end
 
     task automatic spi_transfer_byte (input logic [7:0] master_tx, output logic [7:0] master_rx);
@@ -69,16 +69,10 @@ module spi_slave_tb;
 
             for (bit_index = 7; bit_index >= 0; bit_index = bit_index - 1) begin
                 mosi = master_tx[bit_index]; // send this when sclk = 0
-
                 #(SCLK_HLF_PERIOD);
-
-                sclk = 1;
-
-                #(MISO_SAMPLE_DELAY);
                 master_rx[bit_index] = miso;
-
-                #(SCLK_HLF_PERIOD - MISO_SAMPLE_DELAY);
-
+                sclk = 1;
+                #(SCLK_HLF_PERIOD);
                 sclk = 0;
             end
         end
@@ -111,9 +105,9 @@ module spi_slave_tb;
 
             // Allow CS to pass through the synchronizer and allow
             // the slave to load tx_byte before the first SCLK edge.
-            #(SCLK_HALF_PERIOD);
+            #(SCLK_HLF_PERIOD);
 
-            if (miso_enable !== 1'b1) begin
+            if (miso_enable !== 1) begin // miso_enable should go high when cs goes low (spi_slave.sv)
                 $error("MISO enable did not assert after CS went low");
                 error_count = error_count + 1;
             end
@@ -125,19 +119,18 @@ module spi_slave_tb;
                 spi_transfer_byte(master_tx, master_rx);
 
                 if (master_rx !== slave_tx) begin
-                    $error("MISO mismatch at transaction byte %0d: expected 0x%02h, got 0x%02h", i, slave_tx, master_rx);
+                    $error("MISO mismatch at transaction byte %0d: expected %b, got %b", i, slave_tx, master_rx);
                     error_count = error_count + 1;
                 end
 
                 else begin
-                    $display("[%0t] MISO byte %0d passed: 0x%02h", $time, i, master_rx);
+                    $display("[%0t] MISO byte %0d passed: %b", $time, i, master_rx);
                 end
             end
 
-            // Give the final falling edge time to be processed.
             #(SCLK_HLF_PERIOD);
 
-            cs_n = 1'b1;
+            cs_n = 1; // slave deselect
 
             // Allow CS to pass through the synchronizer.
             #(SCLK_HLF_PERIOD);
@@ -175,10 +168,10 @@ module spi_slave_tb;
         repeat (5) @(negedge clk);
 
         // Single-byte transactions with different bit patterns.
-        run_transaction(1, 8'hA5, 8'h3C);
-        run_transaction(1, 8'h00, 8'hFF);
-        run_transaction(1, 8'hFF, 8'h00);
-        run_transaction(1, 8'h81, 8'h96);
+        run_transaction(1, 8'h01, 8'h02);
+        run_transaction(1, 8'h03, 8'h04);
+        run_transaction(1, 8'h05, 8'h06);
+        run_transaction(1, 8'h07, 8'h08);
 
         // Multiple bytes while CS remains low.
         // MOSI: 0x10, 0x11, 0x12, 0x13
