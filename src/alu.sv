@@ -1,6 +1,6 @@
+module alu 
 import cpu_pkg::*;
-
-module alu (
+(
     input logic [2:0] alu_op,
     input logic [7:0] a,
     input logic [7:0] b,
@@ -32,6 +32,7 @@ always_comb begin
             result = a ^ b;
         SR:
             result = a >> b;
+        default: ;
     endcase
 end
 

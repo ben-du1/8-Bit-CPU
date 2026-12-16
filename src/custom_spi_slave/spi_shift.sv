@@ -3,7 +3,6 @@ module spi_shift(
     input logic clk,
     input logic cs_sync,
     input logic mosi_sync,
-    input logic sclk_sync,
     input logic cs_rising,
     input logic cs_falling,
     input logic sclk_rising,

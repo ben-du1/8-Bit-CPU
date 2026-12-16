@@ -1,13 +1,12 @@
+module control 
 import cpu_pkg::*;
-
-module control (
+(
     input logic [7:0] insn,
     input logic c,
     input logic z,
 
     output logic [1:0] r1,
     output logic [1:0] r2,
-    output logic ls_select,
     output logic ul_select,
     output logic [3:0] imm,
     output logic cs_select,
@@ -39,7 +38,6 @@ always_comb begin
     reg_write_src = '0;
     reg_write = '0;
     dmem_write = '0;
-    ls_select = '0;
     ul_select = '0;
     imm = '0;
     set = '0;
@@ -58,8 +56,7 @@ always_comb begin
             c_en = (subop == CMP || subop == ADD || subop == SUB);
         end
         DMEM_OP: begin
-            ls_select = insn[0];
-            if (ls_select == 1'b0) begin
+            if (insn[0] == 1'b0) begin
                 reg_write = 1;
                 reg_write_src = 1;
             end else dmem_write = 1;
@@ -85,8 +82,11 @@ always_comb begin
                 BLE: branch = !c || z;
                 ALWAYS: branch = 1;
                 HALT: halt = 1;
+                default:;
             endcase
         end
+
+        default: ;
     endcase
 end
 

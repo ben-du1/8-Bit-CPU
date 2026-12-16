@@ -1,6 +1,5 @@
 module imem #(
-    parameter int SIZE = 8,
-    localparam int SIZE_BITS = $clog2(SIZE)
+    parameter int SIZE = 8
 ) (
     input logic rst_n,
     input logic clk,

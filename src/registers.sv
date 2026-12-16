@@ -1,8 +1,7 @@
+module registers 
 import cpu_pkg::*;
-
-module registers #(
-    parameter int N_REGS = 4,
-    localparam int REG_BITS = $clog2(N_REGS)
+#(
+    parameter int N_REGS = 4
 )(
     input logic rst_n,
     input logic clk,
@@ -56,8 +55,8 @@ always_comb begin
     end
 
     for (int i = 0; i<4; i++) begin
-        en1[i] = reg_write && (i == wa);
-        en2[i] = reg_write && cs_select && move && (i==r1);
+        en1[i] = reg_write && (i[1:0] == wa);
+        en2[i] = reg_write && cs_select && move && (i[1:0]==r1);
     end
 end
 

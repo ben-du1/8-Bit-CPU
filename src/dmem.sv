@@ -1,10 +1,8 @@
 module dmem #(
-    parameter int SIZE = 4,
-    localparam int SIZE_BITS = $clog2(SIZE)
+    parameter int SIZE = 4
 ) (
     input logic rst_n,
     input logic clk,
-    input logic ls_select,
     input logic [1:0] addr,
     input logic dmem_write,
     input logic [7:0] dmem_input,

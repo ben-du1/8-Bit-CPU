@@ -7,7 +7,6 @@ module spi_sync(
 
     output logic cs_sync,
     output logic mosi_sync,
-    output logic sclk_sync,
     output logic cs_rising,
     output logic cs_falling,
     output logic sclk_rising,
@@ -19,6 +18,7 @@ logic [1:0] mosi_ff;
 logic [1:0] sclk_ff;
 logic cs_last;
 logic sclk_last;
+logic sclk_sync;
 
 assign cs_sync = cs_ff[1];
 assign mosi_sync = mosi_ff[1];

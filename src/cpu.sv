@@ -1,6 +1,6 @@
+module cpu 
 import cpu_pkg::*;
-
-module cpu (
+(
     input logic rst_n,
     input logic clk,
     input logic sclk,
@@ -111,6 +111,7 @@ always_comb begin
                 case (rx_byte)
                     START_LOAD: next_state = LOAD;
                     START_RUN: next_state = RUN;
+                    default: ;
                 endcase
             end
             
@@ -136,9 +137,12 @@ always_comb begin
             if (rx_valid) begin
                 case (rx_byte) 
                     START_LOAD: next_state = LOAD;
+                    default:;
                 endcase
             end
         end
+
+        default: ;
 
     endcase
     
@@ -152,6 +156,7 @@ always_comb begin
             5: tx_byte = m1;
             6: tx_byte = m2;
             7: tx_byte = m3;
+            default: ;
         endcase
     end else tx_byte = {5'b0,state};
 

@@ -1,6 +1,6 @@
+module datapath 
 import cpu_pkg::*;
-
-module datapath (
+(
     input logic rst_n,
     input logic clk,
     input logic cpu_clear,
@@ -26,7 +26,6 @@ logic [7:0] insn;
 logic [1:0] r1;
 logic [1:0] r2;
 logic [7:0] acc;
-logic ls_select;
 logic ul_select;
 logic [3:0] imm;
 logic cs_select;
@@ -79,7 +78,6 @@ control control_unit(
 
     .r1(r1),
     .r2(r2),
-    .ls_select(ls_select),
     .ul_select(ul_select),
     .imm(imm),
     .cs_select(cs_select),
@@ -133,7 +131,6 @@ registers registers_unit(
 dmem dmem_unit(
     .rst_n(rst_n),
     .clk(clk),
-    .ls_select(ls_select),
     .addr(r1_val[1:0]),
     .dmem_write(dmem_write && exec_en),
     .dmem_input(r2_val),

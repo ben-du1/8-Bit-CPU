@@ -12,7 +12,7 @@ module spi_slave(
     output logic rx_valid
 );
 
-logic sclk_sync, sclk_falling, sclk_rising;
+logic sclk_falling, sclk_rising;
 logic cs_sync, cs_falling, cs_rising;
 logic mosi_sync;
 
@@ -27,7 +27,6 @@ spi_sync spi_sync_unit(
 
     .cs_sync(cs_sync),
     .mosi_sync(mosi_sync),
-    .sclk_sync(sclk_sync),
     .cs_rising(cs_rising),
     .cs_falling(cs_falling),
     .sclk_rising(sclk_rising),
@@ -39,7 +38,6 @@ spi_shift spi_shift_unit(
     .clk(clk),
     .cs_sync(cs_sync),
     .mosi_sync(mosi_sync),
-    .sclk_sync(sclk_sync),
     .cs_rising(cs_rising),
     .cs_falling(cs_falling),
     .sclk_rising(sclk_rising),
