@@ -1,6 +1,6 @@
 # 8-Bit CPU
 ### UCLA Digital Tapeout F26 Capstone
-<img width="591" height="799" alt="DT_8_BIT drawio" src="https://github.com/user-attachments/assets/13c0dc08-b442-4954-a7e0-d3a02cc4d12c" />
+<img width="1610" height="1116" alt="8bitcpugdsrender" src="https://github.com/user-attachments/assets/415a6950-6230-4957-9c41-5496a460e74b" />
 
 This is a single-cycle, Harvard-architecture 8-bit CPU with a custom ISA designed for UCLA Digital Tapeout F26 Capstone. It has four 8-bit registers with an accumulator (A), an 8-byte instruction memory loaded over SPI, a 4-byte data memory, and 15 instructions across 5 classes: ALU, memory, set-immediate, move and branch. It fits in one Tiny Tapeout tile and meets timing at 50 MHz.
 
@@ -24,11 +24,14 @@ To run SV linter:
 
 ### Table of Contents
 
+- [Architecture Diagram](#architecture-diagram)
 - [Place and Route Statistics](#place-and-route-statistics)
 - [Register and Memory Information](#register-and-memory-information)
 - [Instruction Set Architecture](#instruction-set-architecture)
 - [SPI Capability](#spi-capability)
 
+# Architecture Diagram
+<img width="591" height="799" alt="DT_8_BIT drawio" src="https://github.com/user-attachments/assets/68a3ab4c-2d07-402e-bed5-dbc10aa23428" />
 
 # Place and Route Statistics
 
