@@ -4,7 +4,7 @@
 
 This is a single-cycle, Harvard-architecture 8-bit CPU with a custom ISA designed for UCLA Digital Tapeout F26 Capstone. It has four 8-bit registers with an accumulator (A), an 8-byte instruction memory loaded over SPI, a 4-byte data memory, and 15 instructions across 5 classes: ALU, memory, set-immediate, move and branch. It fits in one Tiny Tapeout tile and meets timing at 50 MHz.
 
-### Credits:
+### Credits
 - Ben Du (ISA & Architecture Design, CPU & SPI Slave Code, Physical Design)
 - Insert name here with contribution
 
@@ -17,7 +17,7 @@ To run SV linter:
 
 ### TinyTapeout Fork Repository
 - Full TinyTapeout project setup can be found at https://github.com/ben-du1/TinyTapeout-8-Bit-CPU
-- See `GDS_logs.zip` in this repository for full PnR logs
+- See `GDS_logs.zip` in the linked repository for full PnR logs
 
 ### GDS Viewer
 - http://projects.benjamindu.com/TinyTapeout-8-Bit-CPU/
