@@ -122,7 +122,7 @@ module datapath_tb;
     r2 = insn[2:1];
 
     if (insn[7:5] == 3'b101 && insn[2:0] == 3'd7) begin
-      // HALT: nothing changes
+      // HALT
     end
     else case (insn[7:5])
       3'b001: begin                                         // ALU
@@ -134,7 +134,7 @@ module datapath_tb;
           AND: result = x & y;
           OR:  result = x | y;
           XOR: result = x ^ y;
-          SR:  result = x >> y;                             // README says x >> 1
+          SR:  result = x >> y;                             
           CMP: begin result = x - y; carry_m = (x >= y); end
         endcase
         zero_m = (result == 0);
