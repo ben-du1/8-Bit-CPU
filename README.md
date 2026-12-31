@@ -8,7 +8,7 @@ This is a single-cycle, Harvard-architecture 8-bit CPU with a custom ISA designe
 - Ben Du (ISA & Architecture Design, CPU & SPI Slave Code, Physical Design)
 - Fahad Raihan (Datapath TB)
 - Nathan Wang
-- Paul Beckett
+- Paul Beckett (ALU, Control, CPU, dmem, imem, pc, and registers Test Benches)
 
 ### Helpful Commands
 To run CPU testbench:
